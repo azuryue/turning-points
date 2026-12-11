@@ -3,8 +3,8 @@
  * Tout ce qui change d'un environnement à l'autre vit ici.
  */
 
-/** URL publique du site (sans slash final). TODO : remplacer par le domaine définitif. */
-export const SITE_URL = 'https://turningpoints.example';
+/** URL publique du site (sans slash final). À changer si un domaine personnalisé est ajouté. */
+export const SITE_URL = 'https://turningpoints.vercel.app';
 
 /** Identifiant du formulaire Tally (https://tally.so/r/<ID>). */
 export const TALLY_FORM_ID = 'o9AA5M';
