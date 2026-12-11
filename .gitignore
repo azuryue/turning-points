@@ -28,3 +28,5 @@ pnpm-debug.log*
 
 # Captures Playwright
 .playwright-mcp/
+.vercel
+.env*
