@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+  <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 1 0"/></filter></defs>
+  <rect width="1200" height="630" fill="#F4EFE6"/>
+  <rect width="1200" height="630" filter="url(#n)" opacity=".05"/>
+  <text x="96" y="250" font-family="Instrument Serif" font-size="150" fill="#1A1A1A" letter-spacing="-2">Turning Points</text>
+  <path d="M0 470 H700 C760 470 790 350 880 330 S1060 318 1200 316" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="700" cy="470" r="13" fill="#C8553D" stroke="#F4EFE6" stroke-width="7"/>
+  <text x="700" y="535" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="44" fill="#C8553D">ici</text>
+</svg>
