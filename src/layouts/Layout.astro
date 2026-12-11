@@ -1,30 +1,78 @@
 ---
 import '../styles/global.css';
+import serifWoff2 from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import {
+  SITE_URL,
+  ANALYTICS_PROVIDER,
+  PLAUSIBLE_DOMAIN,
+  PLAUSIBLE_SRC,
+  UMAMI_WEBSITE_ID,
+  UMAMI_SRC,
+} from '../config';
 
 interface Props {
-  title?: string;
+  title: string;
+  description: string;
+  /** Pages secondaires : pas d'indexation. */
+  noindex?: boolean;
 }
 
-const { title = 'Ship Studio Starter' } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const ogImage = new URL('/og.png', SITE_URL).href;
+
+const usePlausible = ANALYTICS_PROVIDER === 'plausible' && PLAUSIBLE_DOMAIN;
+const useUmami = ANALYTICS_PROVIDER === 'umami' && UMAMI_WEBSITE_ID;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#F4EFE6" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href={serifWoff2} as="font" type="font/woff2" crossorigin />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Turning Points" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Turning Points : une ligne de vie qui bascule" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {usePlausible && (
+      <>
+        <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+        <script defer data-domain={PLAUSIBLE_DOMAIN} src={PLAUSIBLE_SRC}></script>
+      </>
+    )}
+    {useUmami && <script defer data-website-id={UMAMI_WEBSITE_ID} src={UMAMI_SRC}></script>}
+
+    <slot name="head" />
   </head>
-  <body class="bg-background text-foreground font-body antialiased">
+  <body class="bg-paper text-ink">
     <slot />
+
   </body>
 </html>
