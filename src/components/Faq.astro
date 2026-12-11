@@ -1,0 +1,57 @@
+---
+const faq = [
+  {
+    q: 'C’est payant ?',
+    a: 'Non. Les premiers récits sont réalisés gratuitement : c’est un projet en construction, et ton histoire m’aide à affiner le format.',
+  },
+  {
+    q: 'Est-ce que mon visage apparaîtra ?',
+    a: 'Non, sauf si tu le souhaites. Ton personnage est illustré et peut ne pas te ressembler. Tu peux aussi rester totalement anonyme.',
+  },
+  {
+    q: 'Qui verra le récit ?',
+    a: 'C’est toi qui décides : un récit pour toi seul·e, pour tes proches, ou publié sur les réseaux de Turning Points.',
+  },
+  {
+    q: 'Combien de temps ça prend de mon côté ?',
+    a: 'Une conversation d’environ 1 h 30, puis un temps de relecture et de validation.',
+  },
+  {
+    q: 'Et si mon histoire n’a rien d’extraordinaire ?',
+    a: 'Tant mieux. Les histoires les plus touchantes sont souvent les plus ordinaires.',
+  },
+];
+---
+
+<section class="py-20 md:py-28" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title" class="sr-only">Questions fréquentes</h2>
+    <div class="mx-auto max-w-[48rem] border-t-2 border-ink">
+      {faq.map(({ q, a }) => (
+        <details class="faq group border-b border-ink">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 md:py-7">
+            <span class="font-serif text-[1.625rem] leading-tight md:text-[2rem]">{q}</span>
+            <span class="faq-icon relative mt-2 block size-5 shrink-0" aria-hidden="true"></span>
+          </summary>
+          <p class="max-w-[40rem] pb-7 text-base leading-relaxed md:text-[1.0625rem]">{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+  summary:hover span:first-child { color: var(--accent); }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform 0.25s ease;
+  }
+  .faq-icon::after { transform: rotate(90deg); }
+  details[open] .faq-icon::after { transform: rotate(0deg); }
+</style>

@@ -1,0 +1,43 @@
+---
+import { TALLY_EMBED_URL, TALLY_SHARE_URL } from '../config';
+---
+
+<section
+  id="raconter"
+  class="border-t border-ink/15 bg-panel/60 py-20 md:py-28"
+  aria-labelledby="raconter-title"
+  data-track-view="form_viewed"
+>
+  <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <h2 id="raconter-title" class="section-title">Raconte-moi ton moment de bascule.</h2>
+      <p class="mt-5 max-w-[30rem] text-lg leading-relaxed md:text-xl">
+        Quelques lignes suffisent. Je lis chaque réponse et je reviens vers toi personnellement.
+      </p>
+    </div>
+
+    <div>
+      <div class="panel bg-paper px-5 py-6 md:px-8 md:py-8" style="--tilt:0.2deg">
+        <iframe
+          data-tally-src={TALLY_EMBED_URL}
+          loading="lazy"
+          width="100%"
+          height="500"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="Candidature Turning Points"
+          class="block min-h-[500px] w-full"
+        ></iframe>
+        <noscript>
+          <a href={TALLY_SHARE_URL} class="btn">Raconte-moi ton moment de bascule <span aria-hidden="true">→</span></a>
+        </noscript>
+      </div>
+
+      <p class="mt-6 max-w-[36rem] text-base leading-relaxed text-ink-soft">
+        Tes réponses servent uniquement à te recontacter pour ce projet. Elles ne sont jamais partagées.{' '}
+        <a href="/confidentialite" class="link-ink text-ink">Confidentialité</a>
+      </p>
+    </div>
+  </div>
+</section>
