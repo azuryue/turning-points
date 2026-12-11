@@ -1,0 +1,38 @@
+---
+import LifeLine from './visuals/LifeLine.astro';
+---
+
+<section class="relative overflow-hidden pt-12 pb-10 md:pt-16 md:pb-12" aria-labelledby="hero-title">
+  <div class="wrap">
+    <p class="eyebrow mb-5 md:mb-7">Récits visuels de moments de bascule</p>
+
+    <h1 id="hero-title" class="max-w-[18ch] text-[2.75rem] leading-[1.02] sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+      Il y a un moment où ta vie a changé de direction.{' '}<em class="whitespace-nowrap text-accent">Racontons-le.</em>
+    </h1>
+
+    <p class="mt-7 max-w-[36rem] text-lg leading-relaxed text-ink md:mt-9 md:text-xl">
+      Pas toute ta vie. Pas une interview classique. Un seul moment : une décision, une rencontre, un échec,
+      une prise de conscience. J'en fais un court récit illustré de 90&nbsp;secondes.
+    </p>
+
+    <div class="mt-9 md:mt-11">
+      <a href="#raconter" class="btn" data-track="cta_hero_click">
+        Raconte-moi ton moment de bascule <span aria-hidden="true">→</span>
+      </a>
+      <ul class="reassure mt-5 flex flex-wrap gap-y-1 text-base text-ink-soft">
+        <li>Les premiers récits sont réalisés gratuitement</li>
+        <li>Tu valides tout avant publication</li>
+        <li>Tu peux rester anonyme</li>
+      </ul>
+    </div>
+  </div>
+
+  <LifeLine class="pointer-events-none mt-10 h-28 md:h-40 lg:-mt-44 lg:h-72" at={66} />
+</section>
+
+<style>
+  .reassure li:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.55em;
+  }
+</style>

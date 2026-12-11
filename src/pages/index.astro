@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
 
 const title = 'Turning Points — Racontons le moment où ta vie a changé de direction';
 const description =
@@ -7,7 +9,10 @@ const description =
 ---
 
 <Layout title={title} description={description}>
-  <main id="contenu"></main>
+  <Header />
+  <main id="contenu">
+    <Hero />
+  </main>
 </Layout>
 
 <script>

@@ -163,8 +163,7 @@ body {
 
   /* Tracé de la ligne de vie */
   .js [data-draw] .draw-path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+    /* stroke-dasharray / -dashoffset sont calés en JS sur la longueur à l'écran. */
     transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1);
   }
   .js [data-draw].is-visible .draw-path { stroke-dashoffset: 0; }
