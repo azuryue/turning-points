@@ -13,15 +13,16 @@ import { CONTACT_EMAIL } from '../config';
     <li>Nom ou raison sociale : <span class="todo">TODO_EDITEUR_NOM</span></li>
     <li>Statut et numéro SIRET, le cas échéant : <span class="todo">TODO_EDITEUR_STATUT</span></li>
     <li>Adresse : <span class="todo">TODO_EDITEUR_ADRESSE</span></li>
-    <li>Contact : <span class="todo">{CONTACT_EMAIL}</span></li>
+    <li>Contact : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
     <li>Responsable de la publication : <span class="todo">TODO_DIRECTION_PUBLICATION</span></li>
   </ul>
 
   <h2>Hébergeur</h2>
   <ul>
-    <li>Raison sociale : <span class="todo">TODO_HEBERGEUR_NOM</span></li>
-    <li>Adresse : <span class="todo">TODO_HEBERGEUR_ADRESSE</span></li>
-    <li>Contact : <span class="todo">TODO_HEBERGEUR_CONTACT</span></li>
+    <li>Raison sociale : HOSTINGER operations, UAB (code société 306308157)</li>
+    <li>Adresse : Švitrigailos g. 34, 03230 Vilnius, Lituanie</li>
+    <li>Téléphone : +370 645 03378</li>
+    <li>Site : <a href="https://www.hostinger.fr" rel="noopener">hostinger.fr</a></li>
   </ul>
 
   <h2>Propriété intellectuelle</h2>
@@ -35,7 +36,7 @@ import { CONTACT_EMAIL } from '../config';
 
   <h2>Données personnelles</h2>
   <p>
-    Le traitement des données envoyées via le formulaire est décrit sur la page
+    Le traitement des données envoyées via le formulaire est décrit sur la page{' '}
     <a href="/confidentialite">Confidentialité</a>.
   </p>
 </LegalLayout>

@@ -1,12 +1,13 @@
 ---
 import LifeLineEnd from './visuals/LifeLineEnd.astro';
+import { LINKEDIN_URL } from '../config';
 ---
 
 <footer class="pt-6 pb-10 md:pb-14">
   <LifeLineEnd />
   <div class="wrap mt-8 flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
     <p class="font-serif text-2xl leading-tight">
-      Turning Points <span class="text-ink-soft">— un projet de Yué Yin</span>
+      Turning Points <span class="text-ink-soft">— un projet de <a href={LINKEDIN_URL} class="link-ink" rel="noopener">Yué Yin</a></span>
     </p>
     <nav aria-label="Liens légaux">
       <ul class="flex gap-6 text-base">

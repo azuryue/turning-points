@@ -4,7 +4,7 @@
  */
 
 /** URL publique du site (sans slash final). À changer si un domaine personnalisé est ajouté. */
-export const SITE_URL = 'https://turningpoints.vercel.app';
+export const SITE_URL = 'https://turningpoints-by-yueyin.vercel.app';
 
 /** Identifiant du formulaire Tally (https://tally.so/r/<ID>). */
 export const TALLY_FORM_ID = 'o9AA5M';
@@ -24,5 +24,8 @@ export const PLAUSIBLE_SRC = 'https://plausible.io/js/script.js';
 export const UMAMI_WEBSITE_ID = '';
 export const UMAMI_SRC = 'https://cloud.umami.is/script.js';
 
-/** Contact RGPD. TODO : remplacer. */
-export const CONTACT_EMAIL = 'TODO_EMAIL';
+/** Contact RGPD et mentions légales. */
+export const CONTACT_EMAIL = 'hello@yueyin.eu';
+
+/** Profil LinkedIn lié depuis le footer. */
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/yueyin75/';
