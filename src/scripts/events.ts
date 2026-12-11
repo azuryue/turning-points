@@ -60,15 +60,7 @@ function loadTally() {
   if (tallyRequested) return;
   tallyRequested = true;
 
-  // Transmet aussi les UTM directement à l'iframe (en plus du relais natif de Tally).
-  if ([...utm.keys()].length) {
-    document.querySelectorAll<HTMLIFrameElement>('iframe[data-tally-src]').forEach((frame) => {
-      const url = new URL(frame.dataset.tallySrc!);
-      utm.forEach((value, key) => url.searchParams.set(key, value));
-      frame.dataset.tallySrc = url.href;
-    });
-  }
-
+  // Les paramètres utm_* de la page sont relayés au formulaire par embed.js lui-même.
   const s = document.createElement('script');
   s.src = 'https://tally.so/widgets/embed.js';
   s.async = true;
