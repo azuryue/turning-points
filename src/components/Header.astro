@@ -1,6 +1,11 @@
+---
+interface Props { formHref?: string }
+const { formHref = '#raconter' } = Astro.props;
+---
+
 <header class="sticky top-0 z-40 border-b border-ink/10 bg-paper">
   <div class="wrap flex h-16 items-center justify-between gap-4 md:h-20">
     <a href="/" class="font-serif text-[1.625rem] leading-none tracking-tight md:text-3xl">Turning Points</a>
-    <a href="#raconter" class="btn-quiet" data-track="cta_header_click">Raconter mon moment</a>
+    <a href={formHref} class="btn-quiet" data-track="cta_header_click">Raconter mon moment</a>
   </div>
 </header>

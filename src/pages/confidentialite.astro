@@ -1,0 +1,76 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { CONTACT_EMAIL } from '../config';
+---
+
+<LegalLayout
+  title="Confidentialité — Turning Points"
+  description="Comment Turning Points collecte, utilise et protège les données envoyées via le formulaire de candidature."
+  heading="Confidentialité"
+>
+  <p class="updated">Dernière mise à jour : décembre 2026</p>
+
+  <p>
+    Turning Points est un projet personnel. Cette page explique quelles données sont collectées quand tu envoies le
+    formulaire de candidature, pourquoi, et ce que tu peux en faire.
+  </p>
+
+  <h2>Responsable du traitement</h2>
+  <p>
+    Yué Yin, à l’origine du projet Turning Points. Contact :
+    <span class="todo">{CONTACT_EMAIL}</span>
+  </p>
+
+  <h2>Données collectées</h2>
+  <p>Uniquement celles que tu saisis dans le formulaire :</p>
+  <ul>
+    <li>ton prénom ou un pseudonyme ;</li>
+    <li>ton adresse email ;</li>
+    <li>la description de ton moment de bascule ;</li>
+    <li>l’ancienneté de ce moment ;</li>
+    <li>ta préférence de diffusion du récit ;</li>
+    <li>la façon dont tu as découvert Turning Points (facultatif) ;</li>
+    <li>
+      les paramètres de campagne présents dans le lien que tu as suivi (utm_source, utm_medium, utm_campaign), qui
+      indiquent d’où vient la visite.
+    </li>
+  </ul>
+
+  <h2>Finalité</h2>
+  <p>
+    Ces données servent uniquement à te recontacter au sujet de ta candidature pour ce projet. Elles ne sont ni
+    vendues, ni partagées, ni utilisées à des fins de prospection.
+  </p>
+
+  <h2>Base légale</h2>
+  <p>
+    Ton consentement, exprimé en envoyant le formulaire (article 6.1.a du RGPD). Tu peux le retirer à tout moment.
+  </p>
+
+  <h2>Sous-traitant</h2>
+  <p>
+    Le formulaire est fourni par Tally (Tally BV, Belgique). Les réponses sont hébergées dans l’Union européenne.
+    Tally n’accède à ces données que pour faire fonctionner le service.
+  </p>
+
+  <h2>Durée de conservation</h2>
+  <p>Tes réponses sont conservées 12 mois à compter de leur envoi, puis supprimées.</p>
+
+  <h2>Mesure d’audience</h2>
+  <p>
+    Si une mesure d’audience est active, elle repose sur un outil sans cookie qui ne produit que des statistiques
+    agrégées et anonymes. Ce site ne dépose aucun cookie publicitaire ou de suivi : aucune bannière de consentement
+    n’est donc nécessaire.
+  </p>
+
+  <h2>Tes droits</h2>
+  <p>
+    Tu disposes d’un droit d’accès, de rectification, d’effacement, d’opposition et de portabilité de tes données,
+    ainsi que du droit de retirer ton consentement. Pour les exercer, écris à
+    <span class="todo">{CONTACT_EMAIL}</span>. Une réponse te sera apportée dans un délai d’un mois.
+  </p>
+  <p>
+    Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL
+    (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).
+  </p>
+</LegalLayout>

@@ -1,0 +1,41 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { CONTACT_EMAIL } from '../config';
+---
+
+<LegalLayout
+  title="Mentions légales — Turning Points"
+  description="Mentions légales du site Turning Points : éditeur, hébergeur et propriété intellectuelle."
+  heading="Mentions légales"
+>
+  <h2>Éditeur du site</h2>
+  <ul>
+    <li>Nom ou raison sociale : <span class="todo">TODO_EDITEUR_NOM</span></li>
+    <li>Statut et numéro SIRET, le cas échéant : <span class="todo">TODO_EDITEUR_STATUT</span></li>
+    <li>Adresse : <span class="todo">TODO_EDITEUR_ADRESSE</span></li>
+    <li>Contact : <span class="todo">{CONTACT_EMAIL}</span></li>
+    <li>Responsable de la publication : <span class="todo">TODO_DIRECTION_PUBLICATION</span></li>
+  </ul>
+
+  <h2>Hébergeur</h2>
+  <ul>
+    <li>Raison sociale : <span class="todo">TODO_HEBERGEUR_NOM</span></li>
+    <li>Adresse : <span class="todo">TODO_HEBERGEUR_ADRESSE</span></li>
+    <li>Contact : <span class="todo">TODO_HEBERGEUR_CONTACT</span></li>
+  </ul>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>
+    Les textes, illustrations et éléments graphiques de ce site appartiennent à leur auteur. Toute reproduction sans
+    autorisation préalable est interdite.
+  </p>
+  <p>
+    Polices : Instrument Serif et Inter Tight, distribuées sous licence SIL Open Font License.
+  </p>
+
+  <h2>Données personnelles</h2>
+  <p>
+    Le traitement des données envoyées via le formulaire est décrit sur la page
+    <a href="/confidentialite">Confidentialité</a>.
+  </p>
+</LegalLayout>

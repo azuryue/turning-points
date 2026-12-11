@@ -25,7 +25,7 @@ if ([...utm.keys()].length) {
 document.querySelectorAll<HTMLElement>('[data-track]').forEach((el) => {
   el.addEventListener('click', () => {
     track(el.dataset.track as TrackEvent);
-    loadTally();
+    if (formSection) loadTally();
   });
 });
 
@@ -80,19 +80,21 @@ function loadTally() {
 }
 
 const formSection = document.getElementById('raconter');
-if (formSection && 'IntersectionObserver' in window) {
-  const near = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        loadTally();
-        near.disconnect();
-      }
-    },
-    { rootMargin: '900px 0px' },
-  );
-  near.observe(formSection);
-} else {
-  loadTally();
+if (formSection) {
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          loadTally();
+          near.disconnect();
+        }
+      },
+      { rootMargin: '900px 0px' },
+    );
+    near.observe(formSection);
+  } else {
+    loadTally();
+  }
 }
 
 /* ------------------------------------------------------------------

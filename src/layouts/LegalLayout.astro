@@ -1,0 +1,61 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+}
+const { title, description, heading } = Astro.props;
+---
+
+<Layout title={title} description={description} noindex>
+  <Header formHref="/#raconter" />
+  <main id="contenu" class="wrap py-16 md:py-24">
+    <article class="legal mx-auto max-w-[44rem]">
+      <h1 class="text-5xl leading-none md:text-6xl">{heading}</h1>
+      <slot />
+    </article>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  import '../scripts/reveal';
+  import '../scripts/events';
+</script>
+
+<style>
+  .legal :global(h2) {
+    margin-top: 2.75rem;
+    font-size: 1.875rem;
+    line-height: 1.15;
+  }
+  .legal :global(p),
+  .legal :global(ul) {
+    margin-top: 1rem;
+  }
+  .legal :global(ul) {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .legal :global(li + li) {
+    margin-top: 0.35rem;
+  }
+  .legal :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .legal :global(.todo) {
+    background: var(--accent);
+    color: var(--paper);
+    padding: 0 0.3em;
+    font-weight: 500;
+  }
+  .legal :global(.updated) {
+    margin-top: 1.25rem;
+    color: var(--ink-soft);
+  }
+</style>
